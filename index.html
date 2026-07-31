@@ -87,7 +87,8 @@
     }
 
     .intro-shell,
-    .map-shell {
+    .map-shell,
+    .concept-shell {
       width: min(1240px, calc(100% - 48px));
       margin-inline: auto;
     }
@@ -129,11 +130,19 @@
       line-height: 1.42;
     }
 
+    .lede-sub {
+      max-width: 760px;
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
     .map-shell {
       position: relative;
       z-index: 0;
       isolation: isolate;
-      margin-bottom: 82px;
+      margin-bottom: 56px;
       overflow: hidden;
       scroll-margin-top: 84px;
       border: 1px solid var(--border);
@@ -332,7 +341,7 @@
 
     .layer-control-compact.leaflet-control-layers {
       width: 190px;
-      max-height: 180px;
+      max-height: 260px;
       margin: 12px 12px 0 0;
       padding: 0;
       overflow: hidden;
@@ -343,7 +352,7 @@
 
     .layer-control-compact .leaflet-control-layers-list {
       margin: 0;
-      padding: 7px 9px 8px;
+      padding: 0 9px 8px;
     }
 
     .layer-control-title {
@@ -538,6 +547,142 @@
       border-top-color: rgba(255, 255, 255, 0.94);
     }
 
+    .concept-shell {
+      padding: 0 0 84px;
+    }
+
+    .concept-intro {
+      max-width: 760px;
+      margin: 0 0 34px;
+    }
+
+    .concept-intro p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border-light);
+      background: var(--border-light);
+    }
+
+    .concept-card {
+      padding: 24px 22px 26px;
+      background: var(--surface);
+    }
+
+    .concept-card .concept-index {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--subtle);
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .concept-card h4 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .concept-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .concept-loop {
+      margin-top: 46px;
+      padding: 26px 26px 24px;
+      border: 1px solid var(--border-light);
+      background: var(--surface-soft);
+    }
+
+    .concept-loop h4 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .concept-loop p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 700px;
+    }
+
+    .loop-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .loop-step {
+      flex: 1 1 150px;
+      min-width: 150px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .loop-step + .loop-step {
+      border-left: none;
+    }
+
+    .loop-step-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--subtle);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .loop-step-title {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+
+    .loop-step-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .loop-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 26px;
+      color: var(--subtle);
+      font-size: 14px;
+    }
+
+    .concept-caveat {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      color: var(--subtle);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
     @media (max-width: 1080px) {
       .map-toolbar {
         grid-template-columns: 1fr;
@@ -546,6 +691,10 @@
 
       .scenario-controls {
         justify-content: flex-start;
+      }
+
+      .concept-grid {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
@@ -567,11 +716,31 @@
         border-top: 1px solid var(--border-light);
         border-left: 0;
       }
+
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .loop-track {
+        flex-direction: column;
+      }
+
+      .loop-step + .loop-step {
+        border-left: 1px solid var(--border);
+        border-top: none;
+      }
+
+      .loop-arrow {
+        flex-direction: row;
+        height: 20px;
+        transform: rotate(90deg);
+      }
     }
 
     @media (max-width: 620px) {
       .intro-shell,
-      .map-shell {
+      .map-shell,
+      .concept-shell {
         width: min(100% - 28px, 1240px);
       }
 
@@ -620,10 +789,18 @@
 <body>
   <main id="top">
     <section class="intro-shell" id="overview">
-      <p class="lede">
+      <p class="section-kicker">Illustrative research demonstrator · Magallanes, Chile</p>
+      <p class="lede" style="margin-top:10px;">
         A hypothetical decision dashboard showing how spatial energy modelling,
         ecological evidence, procedural justice and stakeholder-defined conflict
         could be analysed together during doctoral research.
+      </p>
+      <p class="lede-sub">
+        Every wind zone, corridor, and consultation boundary below is synthetic —
+        drawn to demonstrate a way of thinking, not a proposed project. The only
+        real data are the documented ecosystem regime-shift records, included to
+        show how independent ecological evidence would sit alongside modelling
+        outputs rather than being folded silently into a single suitability score.
       </p>
     </section>
 
@@ -737,9 +914,135 @@
       <div class="map-footnote">
         <span>
           <strong>Interpretation:</strong> wind-to-hydrogen geometry and scenario
-          scores are hypothetical.
+          scores are hypothetical; regime-shift records are documented cases from
+          the published literature.
         </span>
         <span>Basemap © OpenStreetMap contributors · Built with Leaflet</span>
+      </div>
+    </section>
+
+    <section class="concept-shell" id="concept" aria-labelledby="concept-title">
+      <div class="concept-intro">
+        <p class="section-kicker">How this map is meant to be used</p>
+        <h2 id="concept-title">A shared surface for an ongoing conversation</h2>
+        <p>
+          The dashboard above is a proof of concept, not a finished planning
+          tool. Its purpose is to test whether a participatory GIS interface can
+          make the justice, ecological, and uncertainty dimensions of an
+          energy-system model visible and arguable, rather than pre-resolved,
+          for the people who would live with the outcome.
+        </p>
+      </div>
+
+      <div class="concept-grid">
+        <article class="concept-card">
+          <span class="concept-index">01</span>
+          <h4>Translate the model, don't just report it</h4>
+          <p>
+            Multi-criteria spatial analysis and stochastic energy-system runs
+            produce numbers stakeholders rarely see directly. The map turns
+            those outputs into layers people can inspect, so a "suitable" zone
+            can be traced back to the assumptions that made it suitable.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-index">02</span>
+          <h4>Keep trade-offs visible instead of resolved</h4>
+          <p>
+            The scenario buttons don't produce one recommended layout. They
+            show how the same landscape looks under different value weightings,
+            so a technically efficient option and a community-preferred option
+            can be compared side by side rather than collapsed into one score.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-index">03</span>
+          <h4>Treat conflict and uncertainty as information</h4>
+          <p>
+            Residual-conflict markers and regime-shift records stay on the map
+            even when a scenario scores well overall. Disagreement and
+            ecological unknowns are outputs to discuss, not noise to be
+            averaged away before stakeholders see the result.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-index">04</span>
+          <h4>Anchor deliberation sessions</h4>
+          <p>
+            In a workshop setting, the map is a talking piece: a facilitator
+            steps through scenarios with residents, regulators, and developers
+            in the room, pausing on layers or points that a participant
+            challenges or wants explained.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-index">05</span>
+          <h4>Let local knowledge correct the model</h4>
+          <p>
+            Where a community flags a boundary, a value, or a priority the
+            model got wrong, that input is logged and fed back into the
+            underlying spatial analysis, closing the loop between local
+            knowledge and formal modelling assumptions.
+          </p>
+        </article>
+
+        <article class="concept-card">
+          <span class="concept-index">06</span>
+          <h4>Persist across the project lifecycle</h4>
+          <p>
+            Because the platform is durable rather than a one-off consultation
+            document, the same map can be revisited as data, regulations, or
+            community priorities change — turning a single feedback event into
+            an ongoing record of how the plan evolved and why.
+          </p>
+        </article>
+      </div>
+
+      <div class="concept-loop">
+        <h4>The intended feedback loop</h4>
+        <p>
+          The Alaska pilot with government and local residents used this same
+          logic at a smaller scale, ahead of flood season: a shared map made
+          existing knowledge legible to everyone in the room and improved
+          buy-in before decisions were finalised. The Chilean concept applies
+          the same loop to wind-to-hydrogen planning.
+        </p>
+        <div class="loop-track">
+          <div class="loop-step">
+            <span class="loop-step-label">Step 1</span>
+            <p class="loop-step-title">Model runs</p>
+            <p class="loop-step-text">Spatial analysis, stochastic energy modelling, and uncertainty assessment generate candidate layers.</p>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+          <div class="loop-step">
+            <span class="loop-step-label">Step 2</span>
+            <p class="loop-step-title">Map translates</p>
+            <p class="loop-step-text">Layers, scenarios, and metrics are rendered so a non-specialist can explore them without reading the underlying model.</p>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+          <div class="loop-step">
+            <span class="loop-step-label">Step 3</span>
+            <p class="loop-step-title">Stakeholders respond</p>
+            <p class="loop-step-text">Residents, regulators, and developers question assumptions, flag missing concerns, and compare scenarios together.</p>
+          </div>
+          <div class="loop-arrow" aria-hidden="true">→</div>
+          <div class="loop-step">
+            <span class="loop-step-label">Step 4</span>
+            <p class="loop-step-title">Model updates</p>
+            <p class="loop-step-text">Feedback is incorporated into the next round of modelling and the map is republished for the next conversation.</p>
+          </div>
+        </div>
+        <p class="concept-caveat">
+          In this proof of concept the loop is illustrative: scenario weights
+          and conflict scores are pre-set rather than computed live from a
+          model. A working deployment would connect the interface to the
+          underlying multi-criteria and stochastic models so scenario
+          exploration and stakeholder edits could feed back into real runs.
+        </p>
       </div>
     </section>
   </main>
@@ -1828,6 +2131,8 @@
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
     }).addTo(map);
 
+    L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
+
     const colors = {
       wind: "#2a6fbb",
       ecology: "#14866d",
@@ -2288,7 +2593,9 @@
     const layerControlList = layerControlContainer.querySelector(".leaflet-control-layers-list");
     if (layerControlList) {
       const layerControlTitle = document.createElement("div");
-  
+      layerControlTitle.className = "layer-control-title";
+      layerControlTitle.textContent = "Map layers";
+      layerControlList.prepend(layerControlTitle);
     }
 
     const legend = L.control({ position: "bottomleft" });
